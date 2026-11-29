@@ -1,6 +1,7 @@
 const userModel = require("../models/user.model");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
+const blacklistTokenModel = require("../models/blacklist.module");
 
 /**
  * @name registerUserController
@@ -60,7 +61,6 @@ async function registerUserController(req, res) {
     });
 }
 
-
 /**
  * @name loginUserController
  * @description login a user, expects email and password in the request body
@@ -93,7 +93,7 @@ async function loginUserController(req, res) {
         },
         process.env.JWT_SECRET,
         {
-            expires: "1d"
+            expiresIn: "1d"
         }
     );
 
@@ -109,8 +109,45 @@ async function loginUserController(req, res) {
     });
 }
 
+/**
+ * @name logoutUserController
+ * @description logout a user, clears the token from user cookie
+ * @access Public
+ */
+
+async function logoutUserController(req, res) {
+    const token = req.cookies.token;
+    if(token) {
+        await blacklistTokenModel.create({ token });
+    }
+    res.clearCookie("token");
+    res.status(200).json({
+        message: "User logged out successfully"
+    });
+}
+
+/**
+ * @name getMeController 
+ * @description get the current logged in user details, expects token in the request cookie
+ * @access Private 
+ */
+
+async function getMeController (req, res) {
+    const user = await userModel.findById(req.user.id);
+
+    res.status(200).json({
+        message: "user details fetched successfully",
+        user: {
+            id: user._id,
+            username: user.username,
+            email: user.email
+        }
+    });
+}
 
 module.exports = {
     registerUserController,
-    loginUserController
+    loginUserController,
+    logoutUserController,
+    getMeController
 }
