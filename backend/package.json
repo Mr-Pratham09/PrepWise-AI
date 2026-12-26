@@ -11,6 +11,7 @@
   "license": "ISC",
   "description": "",
   "dependencies": {
+    "@google/genai": "^3.8.0",
     "bcryptjs": "^3.0.3",
     "cookie-parse": "^0.4.0",
     "cookie-parser": "^1.4.7",
@@ -18,6 +19,11 @@
     "dotenv": "^18.0.9",
     "express": "^5.3.0",
     "jsonwebtoken": "^9.0.3",
-    "mongoose": "^9.11.4"
+    "mongoose": "^9.11.4",
+    "multer": "^2.5.0",
+    "pdf-parse": "^2.4.5",
+    "puppeteer": "^26.3.0",
+    "zod": "^4.6.7",
+    "zod-to-json-schema": "^3.25.2"
   }
 }

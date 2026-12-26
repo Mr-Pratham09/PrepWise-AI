@@ -5,35 +5,24 @@ const api = axios.create({
     withCredentials: true
 });
 
-export async function register({ username, email, password }) {
+export async function register({ name, username, email, password }) {
 
-    try {
-        const response = await api.post("/api/auth/register", {
-            username, email, password
-        });
+    const response = await api.post("/api/auth/register", {
+        name, username, email, password
+    });
 
-        return response.data;
-
-    } catch (err) {
-        console.log(err);
-    }
+    return response.data;
 
 }
 
-export async function login({email, password}) {
+export async function login({ identifier, password }) {
 
-    try {
+    const response = await api.post("/api/auth/login", {
+        identifier, password
+    });
 
-        const response = await api.post("/api/auth/login", {
-            email, password
-        });
+    return response.data;
 
-        return response.data;
-
-    } catch(err) {
-        console.log(err);
-    }
-    
 }
 
 export async function logout() {
@@ -43,19 +32,15 @@ export async function logout() {
 
         return response.data;
 
-    } catch(err) {
+    } catch (err) {
         console.log(err);
     }
-    
+
 }
 
 export async function getMe() {
-    try {
-        const response = await api.get("/api/auth/get-me");
+    const response = await api.get("/api/auth/get-me");
 
-        return response.data;
-        
-    } catch(err) {
-        console.log(err);
-    }
+    return response.data;
+
 }

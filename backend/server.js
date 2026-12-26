@@ -1,12 +1,13 @@
-const app = require("./src/app");
 require("dotenv").config();
+const app = require("./src/app");
 
 const connectDB = require("./src/config/database");
 connectDB();
 
+
 const PORT = 3000;
 
-app.use("/", (req, res) => {
+app.get("/", (req, res) => {
     res.send("Server is running now");
 });
 

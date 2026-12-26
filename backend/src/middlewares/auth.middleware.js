@@ -1,23 +1,25 @@
 const jwt = require("jsonwebtoken");
 const tokenBlacklistModel = require("../models/blacklist.module");
 
-async function authUser (req, res, next) {
+async function authUser(req, res, next) {
     const token = req.cookies.token;
 
-    if(!token) {
+    if (!token) {
         return res.status(401).json({
+            success: false,
             message: "token not provided."
         });
     }
 
-    const isTokenBlacklist = await tokenBlacklistModel.findOne({token});
+    const isTokenBlacklist = await tokenBlacklistModel.findOne({ token });
 
-    if(isTokenBlacklist) {
-        res.status(401).json({
+    if (isTokenBlacklist) {
+        return res.status(401).json({
+            success: false,
             message: "token is invalid"
         });
     }
-    
+
     try {
         const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
@@ -26,10 +28,11 @@ async function authUser (req, res, next) {
     }
     catch (err) {
         return res.status(401).json({
+            success: false,
             message: "Invalid token"
         });
     }
 
 }
 
-module.exports = {authUser}
+module.exports = { authUser }
