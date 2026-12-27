@@ -1,7 +1,13 @@
-import React, { useState, useEffect } from "react";
+import type { ChangeEvent, SubmitEvent, MouseEvent } from "react";
+import { useState, useEffect } from "react";
 import "../auth.form.scss";
 import { useNavigate, Link } from "react-router";
 import { useAuth } from "../hooks/useAuth";
+
+type LoginErrors = {
+    identifier: string;
+    password: string;
+};
 
 const Login = () => {
 
@@ -14,7 +20,7 @@ const Login = () => {
     const [identifier, setIdentifier] = useState("");
     const [password, setPassword] = useState("");
 
-    const [errors, setErrors] = useState({
+    const [errors, setErrors] = useState<LoginErrors>({
         identifier: "",
         password: ""
     });
@@ -24,7 +30,7 @@ const Login = () => {
 
     const navigate = useNavigate();
 
-    const validateIdentifier = (value) => {
+    const validateIdentifier = (value: string): string => {
         const trimmedValue = value.trim();
 
         if (!trimmedValue) {
@@ -42,7 +48,7 @@ const Login = () => {
         return "";
     };
 
-    const validatePassword = (value) => {
+    const validatePassword = (value: string): string => {
         if (!value.trim()) {
             return "Password is required.";
         }
@@ -50,14 +56,14 @@ const Login = () => {
         return "";
     };
 
-    const handleSubmit = async (e) => {
+    const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
 
         if (actionLoading) {
             return;
         }
 
-        const validationErrors = {
+        const validationErrors: LoginErrors = {
             identifier: validateIdentifier(identifier),
             password: validatePassword(password)
         };
@@ -87,10 +93,9 @@ const Login = () => {
         }));
 
         setFormError(result?.message || "");
-
     };
 
-    const handleIdentifierChange = (e) => {
+    const handleIdentifierChange = (e: ChangeEvent<HTMLInputElement>) => {
         const value = e.target.value;
 
         setIdentifier(value);
@@ -105,7 +110,7 @@ const Login = () => {
         setFormError("");
     };
 
-    const handlePasswordChange = (e) => {
+    const handlePasswordChange = (e: ChangeEvent<HTMLInputElement>) => {
         const value = e.target.value;
 
         setPassword(value);
@@ -197,7 +202,7 @@ const Login = () => {
                                 type="button"
                                 className="password-toggle"
                                 onClick={() => setShowPassword(prev => !prev)}
-                                onMouseDown={(e) => e.preventDefault()}
+                                onMouseDown={(e: MouseEvent<HTMLButtonElement>) => e.preventDefault()}
                                 aria-label={showPassword ? "Hide password" : "Show password"}
                                 aria-pressed={showPassword}
                             >
@@ -265,7 +270,7 @@ const Login = () => {
 
             </div>
         </main>
-    );
-};
+    )
+}
 
 export default Login

@@ -1,9 +1,13 @@
-import React from 'react';
+import type { ReactNode } from 'react';
 import { useAuth } from '../hooks/useAuth';
 import { Navigate } from 'react-router';
 import Loader from './Loader';
 
-const Protected = ({ children }) => {
+type ProtectedProps = {
+    children: ReactNode;
+}
+
+const Protected = ({ children }: ProtectedProps) => {
 
     const { loading, user } = useAuth();
 

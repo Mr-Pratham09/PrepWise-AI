@@ -1,21 +1,28 @@
-import React, { useState, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import '../style/interview.scss'
-import { useInterview } from '../hooks/useInterview.js'
-import { useParams } from 'react-router'
-import { generateResumePdf } from '../services/interview.api.js'
-import Loader from '../../auth/components/Loader.jsx'
-import { useNavigate } from 'react-router';
+import { useInterview } from '../hooks/useInterview'
+import { useParams, useNavigate } from 'react-router'
+import Loader from '../../auth/components/Loader'
 import { useAuth } from '../../auth/hooks/useAuth';
+import type { TechnicalQuestion, BehavioralQuestion, PreparationPlanItem } from '../types/interview.types'
 
 
 const NAV_ITEMS = [
     { id: 'technical', label: 'Technical Questions', icon: (<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg>) },
     { id: 'behavioral', label: 'Behavioral Questions', icon: (<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>) },
     { id: 'roadmap', label: 'Road Map', icon: (<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11" /></svg>) },
-]
+] as const;
+
+type NavItemId = (typeof NAV_ITEMS)[number]["id"];
 
 // ── Sub-components ────────────────────────────────────────────────────────────
-const QuestionCard = ({ item, index }) => {
+
+type QuestionCardProps = {
+    item: TechnicalQuestion | BehavioralQuestion;
+    index: number;
+};
+
+const QuestionCard = ({ item, index }: QuestionCardProps) => {
     const [open, setOpen] = useState(false)
     return (
         <div className='q-card'>
@@ -42,7 +49,11 @@ const QuestionCard = ({ item, index }) => {
     )
 }
 
-const RoadMapDay = ({ day }) => (
+type RoadMapDayProps = {
+    day: PreparationPlanItem;
+};
+
+const RoadMapDay = ({ day }: RoadMapDayProps) => (
     <div className='roadmap-day'>
         <div className='roadmap-day__header'>
             <span className='roadmap-day__badge'>Day {day.day}</span>
@@ -65,46 +76,55 @@ const Interview = () => {
     useEffect(() => {
         document.title = "Interview Plan | PrepWise-AI";
     }, []);
-    
-    const [activeNav, setActiveNav] = useState('technical');
-    const { report, getReportById, loading, getResumePdf } = useInterview();
+
+    const [activeNav, setActiveNav] = useState<NavItemId>('technical');
+    const { report, loading, getResumePdf } = useInterview();
     const { handleLogout: logoutUser } = useAuth();
     const { interviewId } = useParams();
 
     const [resumeLoading, setResumeLoading] = useState(false);
-    const [resumeUrl, setResumeUrl] = useState(null);
+    const [resumeUrl, setResumeUrl] = useState<string | null>(null);
     const [resumeError, setResumeError] = useState("");
 
     const navigate = useNavigate();
     const [logoutLoading, setLogoutLoading] = useState(false);
     const [logoutError, setLogoutError] = useState("");
 
-    const handleLogoutClick = async () => {
+    const handleLogoutClick = async (): Promise<void> => {
         if (logoutLoading) {
             return;
         }
+
         setLogoutLoading(true);
         setLogoutError("");
 
         try {
             const result = await logoutUser();
 
-            if (!result?.success) {
-                setLogoutError(result?.message || "Logout failed. Please try again.");
+            if (!result.success) {
+                setLogoutError(
+                    result.message || "Logout failed. Please try again."
+                );
                 return;
             }
 
             navigate("/login", { replace: true });
-        } catch (error) {
+
+        } catch (error: unknown) {
             console.error("Logout failed:", error);
-            setLogoutError("Unable to logout. Please try again");
+            setLogoutError("Unable to logout. Please try again.");
         } finally {
             setLogoutLoading(false);
         }
     }
 
-    const handleGenerateResume = async () => {
+    const handleGenerateResume = async (): Promise<void> => {
         if (resumeLoading || resumeUrl) {
+            return;
+        }
+
+        if (!interviewId) {
+            setResumeError("Interview ID is missing.");
             return;
         }
 
@@ -112,18 +132,18 @@ const Interview = () => {
         setResumeError("");
 
         try {
-            let pdfBlob = await generateResumePdf(interviewId);
+            const pdfBlob = await getResumePdf(interviewId);
 
             if (!pdfBlob || pdfBlob.size === 0) {
-                throw new Error("Generate PDF in empty");
+                throw new Error("Generated PDF is empty.");
             }
 
             const pdfURL = URL.createObjectURL(pdfBlob);
             setResumeUrl(pdfURL);
 
-        } catch (error) {
-            console.error("Resume Generation failed".error);
-            setResumeError("Unable to generate resume. Please try again later");
+        } catch (error: unknown) {
+            console.error("Resume Generation failed:", error);
+            setResumeError("Unable to generate resume. Please try again later.");
         } finally {
             setResumeLoading(false);
         }
@@ -169,18 +189,20 @@ const Interview = () => {
         return <Loader message='Preparing your interview report...' />
     }
 
+    const matchScore = report.matchScore ?? 0;
+
     const scoreColor =
-        report.matchScore >= 80 ? 'score--high' :
-            report.matchScore >= 60 ? 'score--mid' : 'score--low'
+        matchScore >= 80 ? 'score--high' :
+            matchScore >= 60 ? 'score--mid' : 'score--low'
 
 
     const scoreStatus =
-        report.matchScore >= 80
+        matchScore >= 80
             ? {
                 text: "Strong match for this role",
                 level: "high"
             }
-            : report.matchScore >= 60
+            : matchScore >= 60
                 ? {
                     text: "Moderate match — some skills need improvement",
                     level: "mid"
@@ -382,7 +404,7 @@ const Interview = () => {
                     <div className='match-score'>
                         <p className='match-score__label'>Match Score</p>
                         <div className={`match-score__ring ${scoreColor}`}>
-                            <span className='match-score__value'>{report.matchScore}</span>
+                            <span className='match-score__value'>{matchScore}</span>
                             <span className='match-score__pct'>%</span>
                         </div>
                         <p className={`match-score__sub match-score__sub--${scoreStatus.level}`}>

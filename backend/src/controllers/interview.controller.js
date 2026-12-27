@@ -69,7 +69,7 @@ async function getAllInterviewController(req, res) {
     const interviewReports = await interviewReportModel.find({
         user: req.user.id,
 
-    }).sort({ createdAt: -1 }).select("-resume -selfDescription -jobDescription -__v -technicalQuestions -behavioralQuestions -skillGaps -preperationPlan");
+    }).sort({ createdAt: -1 }).select("-resume -selfDescription -jobDescription -__v -technicalQuestions -behavioralQuestions -skillGaps -preparationPlan");
 
     res.status(200).json({
         success: true,
@@ -85,7 +85,7 @@ async function getAllInterviewController(req, res) {
 async function generateResumePdfController(req, res) {
     const { interviewId } = req.params;
 
-    const interviewReport = await interviewReportModel.findById({
+    const interviewReport = await interviewReportModel.findOne({
         _id: interviewId,
         user: req.user.id
     });

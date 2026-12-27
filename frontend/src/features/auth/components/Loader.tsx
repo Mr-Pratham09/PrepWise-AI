@@ -1,6 +1,8 @@
-import React from 'react'
+type LoaderProps = {
+    message?: string;
+}
 
-const Loader = ({ message = "Preparing your workspace..." }) => {
+const Loader = ({ message = "Preparing your workspace..." }: LoaderProps) => {
     return (
         <main className='prepwise-loader'>
             <div className='prepwise-loader__spinner'>

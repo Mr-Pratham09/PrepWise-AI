@@ -1,7 +1,15 @@
-import React, { useState, useEffect } from "react";
+import type { ChangeEvent, MouseEvent, SubmitEvent } from "react";
+import { useState, useEffect } from "react";
 import "../auth.form.scss";
 import { useNavigate, Link } from "react-router";
 import { useAuth } from "../hooks/useAuth";
+
+type RegisterErrors = {
+    name: string;
+    username: string;
+    email: string;
+    password: string;
+}
 
 const Register = () => {
 
@@ -14,7 +22,12 @@ const Register = () => {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
 
-    const [errors, setErrors] = useState({});
+    const [errors, setErrors] = useState<RegisterErrors>({
+        name: "",
+        username: "",
+        email: "",
+        password: ""
+    });
 
     const { actionLoading, handleRegister } = useAuth();
     const [showPassword, setShowPassword] = useState(false);
@@ -23,7 +36,7 @@ const Register = () => {
     const navigate = useNavigate();
 
 
-    const validateName = (value) => {
+    const validateName = (value: string): string => {
         if (!value.trim()) {
             return "Full name is required";
         }
@@ -32,7 +45,7 @@ const Register = () => {
     };
 
 
-    const validateUsername = (value) => {
+    const validateUsername = (value: string): string => {
         if (!value.trim()) {
             return "Username is required";
         }
@@ -41,7 +54,7 @@ const Register = () => {
     };
 
 
-    const validateEmail = (value) => {
+    const validateEmail = (value: string): string => {
         const trimmedValue = value.trim();
 
         if (!trimmedValue) {
@@ -58,7 +71,7 @@ const Register = () => {
     };
 
 
-    const validatePassword = (value) => {
+    const validatePassword = (value: string): string => {
         if (!value.trim()) {
             return "Password is required";
         }
@@ -67,7 +80,7 @@ const Register = () => {
     };
 
 
-    const handleSubmit = async (e) => {
+    const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
 
         if (actionLoading) {
@@ -108,7 +121,7 @@ const Register = () => {
     };
 
 
-    const handleNameChange = (e) => {
+    const handleNameChange = (e: ChangeEvent<HTMLInputElement>) => {
         const value = e.target.value;
 
         setName(value);
@@ -121,7 +134,7 @@ const Register = () => {
         }
     };
 
-    const handleUsernameChange = (e) => {
+    const handleUsernameChange = (e: ChangeEvent<HTMLInputElement>) => {
         const value = e.target.value;
 
         setUsername(value);
@@ -134,7 +147,7 @@ const Register = () => {
         }
     };
 
-    const handleEmailChange = (e) => {
+    const handleEmailChange = (e: ChangeEvent<HTMLInputElement>) => {
         const value = e.target.value;
 
         setEmail(value);
@@ -147,7 +160,7 @@ const Register = () => {
         }
     };
 
-    const handlePasswordChange = (e) => {
+    const handlePasswordChange = (e: ChangeEvent<HTMLInputElement>) => {
         const value = e.target.value;
 
         setPassword(value);
@@ -281,7 +294,7 @@ const Register = () => {
                                 type="button"
                                 className="password-toggle"
                                 onClick={() => setShowPassword(prev => !prev)}
-                                onMouseDown={(e) => e.preventDefault()}
+                                onMouseDown={(e: MouseEvent<HTMLButtonElement>) => e.preventDefault()}
                                 aria-label={showPassword ? "Hide password" : "Show password"}
                                 aria-pressed={showPassword}
                             >

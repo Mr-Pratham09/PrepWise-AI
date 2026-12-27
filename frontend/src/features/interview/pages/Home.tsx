@@ -1,9 +1,10 @@
-import React, { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect } from 'react';
+import type { ChangeEvent, DragEvent } from 'react';
 import "../style/home.scss";
-import { useInterview } from '../hooks/useInterview.js';
+import { useInterview } from '../hooks/useInterview';
 import { useNavigate } from 'react-router';
-import Loader from '../../auth/components/Loader.jsx';
-import { useAuth } from '../../auth/hooks/useAuth.js';
+import Loader from '../../auth/components/Loader';
+import { useAuth } from '../../auth/hooks/useAuth';
 
 const Home = () => {
 
@@ -16,17 +17,17 @@ const Home = () => {
 
     const [jobDescription, setJobDescription] = useState("");
     const [selfDescription, setSelfDescription] = useState("");
-    const [resumeFile, setResumeFile] = useState(null);
+    const [resumeFile, setResumeFile] = useState<File | null>(null);
     const [resumeError, setResumeError] = useState("");
     const [isGeneratingReport, setIsGeneratingReport] = useState(false);
 
-    const resumeInputRef = useRef();
+    const resumeInputRef = useRef<HTMLInputElement | null>(null);
 
     const navigate = useNavigate();
 
     const MAX_FILE_SIZE = 3 * 1024 * 1024;
 
-    const handleResumeSelection = (file) => {
+    const handleResumeSelection = (file: File | undefined) => {
         if (!file) return;
 
         const isValidType = /\.(pdf|docx)$/i.test(file.name);
@@ -34,14 +35,22 @@ const Home = () => {
         if (!isValidType) {
             setResumeFile(null);
             setResumeError("Only PDF and DOCX files are allowed.");
-            resumeInputRef.current.value = "";
+
+            if (resumeInputRef.current) {
+                resumeInputRef.current.value = "";
+            }
+
             return;
         }
 
         if (file.size > MAX_FILE_SIZE) {
             setResumeFile(null);
             setResumeError("File size must not exceed 3MB.");
-            resumeInputRef.current.value = "";
+
+            if (resumeInputRef.current) {
+                resumeInputRef.current.value = "";
+            }
+
             return;
         }
 
@@ -49,11 +58,11 @@ const Home = () => {
         setResumeError("");
     };
 
-    const handleResumeChange = (e) => {
+    const handleResumeChange = (e: ChangeEvent<HTMLInputElement>) => {
         handleResumeSelection(e.target.files?.[0]);
     };
 
-    const handleResumeDrop = (e) => {
+    const handleResumeDrop = (e: DragEvent<HTMLElement>) => {
         e.preventDefault();
         handleResumeSelection(e.dataTransfer.files?.[0]);
     };
@@ -67,7 +76,7 @@ const Home = () => {
         }
     };
 
-    const formatFileSize = (size) => {
+    const formatFileSize = (size: number): string => {
         if (size < 1024 * 1024) {
             return `${(size / 1024).toFixed(1)} KB`;
         }
@@ -314,13 +323,16 @@ const Home = () => {
                 <section className='recent-reports'>
                     <h2>My Recent Interview Plans</h2>
                     <ul className='reports-list'>
-                        {reports.map(report => (
-                            <li key={report._id} className='report-item' onClick={() => navigate(`/interview/${report._id}`)}>
-                                <h3>{report.title || 'Untitled Position'}</h3>
-                                <p className='report-meta'>Generated on {new Date(report.createdAt).toLocaleDateString()}</p>
-                                <p className={`match-score ${report.matchScore >= 80 ? 'score--high' : report.matchScore >= 60 ? 'score--mid' : 'score--low'}`}>Match Score: {report.matchScore}%</p>
-                            </li>
-                        ))}
+                        {reports.map(report => {
+                            const mathScore = report.matchScore ?? 0;
+                            return (
+                                <li key={report._id} className='report-item' onClick={() => navigate(`/interview/${report._id}`)}>
+                                    <h3>{report.title || 'Untitled Position'}</h3>
+                                    <p className='report-meta'>Generated on {new Date(report.createdAt).toLocaleDateString()}</p>
+                                    <p className={`match-score ${mathScore >= 80 ? 'score--high' : mathScore >= 60 ? 'score--mid' : 'score--low'}`}>Match Score: {report.matchScore}%</p>
+                                </li>
+                            )
+                        })}
                     </ul>
                 </section>
             )}
