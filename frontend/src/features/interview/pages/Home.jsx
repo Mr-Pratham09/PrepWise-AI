@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import "../style/home.scss";
 import { useInterview } from '../hooks/useInterview.js';
 import { useNavigate } from 'react-router';
@@ -6,6 +6,10 @@ import Loader from '../../auth/components/Loader.jsx';
 import { useAuth } from '../../auth/hooks/useAuth.js';
 
 const Home = () => {
+
+    useEffect(() => {
+        document.title = "PrepWise-AI";
+    }, []);
 
     const { loading, generateReport, reports } = useInterview();
     const { user } = useAuth();

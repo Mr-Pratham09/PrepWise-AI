@@ -1,9 +1,13 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "../auth.form.scss";
 import { useNavigate, Link } from "react-router";
 import { useAuth } from "../hooks/useAuth";
 
 const Register = () => {
+
+    useEffect(() => {
+        document.title = "Register | PrepWise-AI";
+    }, []);
 
     const [name, setName] = useState("");
     const [username, setUsername] = useState("");

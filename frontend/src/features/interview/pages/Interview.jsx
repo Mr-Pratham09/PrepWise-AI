@@ -61,6 +61,11 @@ const RoadMapDay = ({ day }) => (
 
 // ── Main Component ────────────────────────────────────────────────────────────
 const Interview = () => {
+
+    useEffect(() => {
+        document.title = "Interview Plan | PrepWise-AI";
+    }, []);
+    
     const [activeNav, setActiveNav] = useState('technical');
     const { report, getReportById, loading, getResumePdf } = useInterview();
     const { handleLogout: logoutUser } = useAuth();

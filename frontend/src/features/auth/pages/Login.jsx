@@ -1,9 +1,14 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "../auth.form.scss";
 import { useNavigate, Link } from "react-router";
 import { useAuth } from "../hooks/useAuth";
 
 const Login = () => {
+
+    useEffect(() => {
+        document.title = "Login | PrepWise-AI";
+    }, []);
+
     const { actionLoading, handleLogin } = useAuth();
 
     const [identifier, setIdentifier] = useState("");
