@@ -30,9 +30,11 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
         const getAndSetUser = async () => {
             try {
                 const data = await getMe();
-                setUser(data.user);
-            } catch {
-                // User is not authenticated.
+                if (data) {
+                    setUser(data.user);
+                }
+            } catch (error) {
+                console.error("Failed to fetch user:", error);
             } finally {
                 setLoading(false);
             }

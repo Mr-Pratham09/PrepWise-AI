@@ -58,11 +58,17 @@ export async function logout(): Promise<LogoutApiResponse> {
     return response.data;
 }
 
-export async function getMe(): Promise<GetMeResponse> {
+export async function getMe(): Promise<GetMeResponse | null> {
+    try {
 
-    const response = await api.get<GetMeResponse>(
-        "/api/auth/get-me"
-    );
-
-    return response.data;
+        const response = await api.get<GetMeResponse>(
+            "/api/auth/get-me"
+        );
+        return response.data;
+    } catch(error) {
+        if(axios.isAxiosError(error) && error.response?.status === 401) {
+            return null;
+        }
+        throw error;
+    }
 }
