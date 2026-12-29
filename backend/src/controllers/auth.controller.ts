@@ -1,8 +1,48 @@
-const userModel = require("../models/user.model");
-const bcrypt = require("bcryptjs");
-const jwt = require("jsonwebtoken");
-const blacklistTokenModel = require("../models/blacklist.module");
-const { success } = require("zod");
+import type { Request, Response } from "express";
+
+import userModel = require("../models/user.model");
+import bcrypt = require("bcryptjs");
+import jwt = require("jsonwebtoken");
+import blacklistTokenModel = require("../models/blacklist.module");
+
+// Request body types
+type RegisterBody = {
+    name?: string;
+    username?: string;
+    email?: string;
+    password?: string;
+};
+
+type LoginBody = {
+    identifier?: string;
+    password?: string;
+};
+
+// Get JWT secret
+function getJwtSecret(): string {
+    const secret = process.env.JWT_SECRET;
+
+    if (!secret) {
+        throw new Error("JWT_SECRET is not defined");
+    }
+
+    return secret;
+}
+
+// Handle duplicate key errors
+function isDuplicateKeyError(
+    error: unknown
+): error is {
+    code: number;
+    keyPattern?: Record<string, unknown>;
+} {
+    return (
+        typeof error === "object" &&
+        error !== null &&
+        "code" in error &&
+        (error as { code?: unknown }).code === 11000
+    );
+}
 
 /**
  * @name registerUserController
@@ -10,12 +50,15 @@ const { success } = require("zod");
  * @access Public
  */
 
-async function registerUserController(req, res) {
+async function registerUserController(
+    req: Request<{}, unknown, RegisterBody>,
+    res: Response
+): Promise<void> {
 
     try {
         const { name, username, email, password } = req.body;
 
-        const fieldErrors = {};
+        const fieldErrors: Record<string, string> = {};
 
         // Required field validation
         if (!name?.trim()) {
@@ -35,14 +78,15 @@ async function registerUserController(req, res) {
         }
 
         if (Object.keys(fieldErrors).length > 0) {
-            return res.status(400).json({
+            res.status(400).json({
                 success: false,
                 errors: fieldErrors
             });
+            return;
         }
 
-        const normalizedEmail = email.trim().toLowerCase();
-        const normalizedUsername = username.trim();
+        const normalizedEmail = email!.trim().toLowerCase();
+        const normalizedUsername = username!.trim();
 
         // Check existing email and username
         const [existingEmail, existingUsername] = await Promise.all([
@@ -60,16 +104,17 @@ async function registerUserController(req, res) {
         }
 
         if (Object.keys(fieldErrors).length > 0) {
-            return res.status(409).json({
+            res.status(409).json({
                 success: false,
                 errors: fieldErrors
             });
+            return;
         }
 
-        const hash = await bcrypt.hash(password, 10);
+        const hash = await bcrypt.hash(password!, 10);
 
         const newUser = await userModel.create({
-            name: name.trim(),
+            name: name!.trim(),
             username: normalizedUsername,
             email: normalizedEmail,
             password: hash
@@ -77,11 +122,11 @@ async function registerUserController(req, res) {
 
         const token = jwt.sign(
             {
-                id: newUser._id,
-                username: newUser.username,
+                id: newUser._id.toString(),
+                username: newUser.username
             },
 
-            process.env.JWT_SECRET,
+            getJwtSecret(),
 
             {
                 expiresIn: "1d"
@@ -96,7 +141,7 @@ async function registerUserController(req, res) {
             path: "/"
         });
 
-        return res.status(201).json({
+        res.status(201).json({
             success: true,
             message: "User registered successfully",
             user: {
@@ -107,36 +152,38 @@ async function registerUserController(req, res) {
             }
         });
 
-    } catch (err) {
+    } catch (err: unknown) {
 
         // Handle duplicate key errors
-        if (err.code === 11000) {
+        if (isDuplicateKeyError(err)) {
 
             const duplicateField =
                 Object.keys(err.keyPattern || {})[0];
 
             if (duplicateField === "email") {
-                return res.status(409).json({
+                res.status(409).json({
                     success: false,
                     errors: {
                         email: "An account already exists with this email address"
                     }
                 });
+                return;
             }
 
             if (duplicateField === "username") {
-                return res.status(409).json({
+                res.status(409).json({
                     success: false,
                     errors: {
                         username: "This username is already taken"
                     }
                 });
+                return;
             }
         }
 
         console.error("Registration Error:", err);
 
-        return res.status(500).json({
+        res.status(500).json({
             success: false,
             message: "Something went wrong during registration"
         });
@@ -149,12 +196,15 @@ async function registerUserController(req, res) {
  * @access Public
  */
 
-async function loginUserController(req, res) {
+async function loginUserController(
+    req: Request<{}, unknown, LoginBody>,
+    res: Response
+): Promise<void> {
 
     try {
         const { identifier, password } = req.body;
 
-        const fieldErrors = {};
+        const fieldErrors: Record<string, string> = {};
 
         // Required field validation
         if (!identifier?.trim()) {
@@ -166,13 +216,14 @@ async function loginUserController(req, res) {
         }
 
         if (Object.keys(fieldErrors).length > 0) {
-            return res.status(400).json({
+            res.status(400).json({
                 success: false,
                 errors: fieldErrors
             });
+            return;
         }
 
-        const trimmedIdentifier = identifier.trim();
+        const trimmedIdentifier = identifier!.trim();
         const normalizedIdentifier = trimmedIdentifier.toLowerCase();
 
         const user = await userModel.findOne({
@@ -183,34 +234,36 @@ async function loginUserController(req, res) {
         });
 
         if (!user) {
-            return res.status(401).json({
+            res.status(401).json({
                 success: false,
                 errors: {
                     identifier: "Invalid email or username"
                 }
             });
+            return;
         }
 
         const isValidPassword = await bcrypt.compare(
-            password,
+            password!,
             user.password
         );
 
         if (!isValidPassword) {
-            return res.status(401).json({
+            res.status(401).json({
                 success: false,
                 errors: {
                     password: "Incorrect password. Please try again."
                 }
             });
+            return;
         }
 
         const token = jwt.sign(
             {
-                id: user._id,
+                id: user._id.toString(),
                 username: user.username
             },
-            process.env.JWT_SECRET,
+            getJwtSecret(),
             {
                 expiresIn: "1d"
             }
@@ -224,7 +277,7 @@ async function loginUserController(req, res) {
             path: "/"
         });
 
-        return res.status(200).json({
+        res.status(200).json({
             success: true,
             message: "User loggedIn successfully",
             user: {
@@ -235,11 +288,11 @@ async function loginUserController(req, res) {
             }
         });
 
-    } catch (err) {
+    } catch (err: unknown) {
 
         console.error("Login Error:", err);
 
-        return res.status(500).json({
+        res.status(500).json({
             success: false,
             message: "Something went wrong during login"
         });
@@ -252,12 +305,19 @@ async function loginUserController(req, res) {
  * @access Public
  */
 
-async function logoutUserController(req, res) {
-    const token = req.cookies.token;
+async function logoutUserController(
+    req: Request,
+    res: Response
+): Promise<void> {
+
+    const token = req.cookies?.token;
+
     if (token) {
         await blacklistTokenModel.create({ token });
     }
+
     res.clearCookie("token");
+
     res.status(200).json({
         success: true,
         message: "User logged out successfully"
@@ -270,8 +330,28 @@ async function logoutUserController(req, res) {
  * @access Private 
  */
 
-async function getMeController(req, res) {
+async function getMeController(
+    req: Request,
+    res: Response
+): Promise<void> {
+
+    if (!req.user) {
+        res.status(401).json({
+            success: false,
+            message: "User is not authenticated"
+        });
+        return;
+    }
+
     const user = await userModel.findById(req.user.id);
+
+    if (!user) {
+        res.status(404).json({
+            success: false,
+            message: "User not found"
+        });
+        return;
+    }
 
     res.status(200).json({
         success: true,
@@ -285,7 +365,7 @@ async function getMeController(req, res) {
     });
 }
 
-module.exports = {
+export = {
     registerUserController,
     loginUserController,
     logoutUserController,

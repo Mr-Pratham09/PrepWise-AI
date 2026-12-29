@@ -1,8 +1,10 @@
-const express = require("express");
-const authMiddleware = require("../middlewares/auth.middleware");
-const interviewController = require("../controllers/interview.controller");
-const uploadMiddleware = require("../middlewares/file.middleware");
-const interviewRouter = express.Router();
+import { Router } from "express";
+
+import authMiddleware = require("../middlewares/auth.middleware");
+import interviewController = require("../controllers/interview.controller");
+import uploadMiddleware = require("../middlewares/file.middleware");
+
+const interviewRouter = Router();
 
 
 /**
@@ -40,4 +42,4 @@ interviewRouter.get("/", authMiddleware.authUser, interviewController.getAllInte
 interviewRouter.post("/resume/pdf/:interviewId", authMiddleware.authUser, interviewController.generateResumePdfController);
 
 
-module.exports = interviewRouter;
+export = interviewRouter;

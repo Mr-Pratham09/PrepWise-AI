@@ -1,6 +1,8 @@
-const { Router } = require("express");
-const authController = require("../controllers/auth.controller");
-const authMiddleware = require("../middlewares/auth.middleware");
+import { Router } from "express";
+
+import authController = require("../controllers/auth.controller");
+import authMiddleware = require("../middlewares/auth.middleware");
+
 const authRouter = Router();
 
 /**
@@ -35,6 +37,4 @@ authRouter.get("/logout", authController.logoutUserController);
 
 authRouter.get("/get-me", authMiddleware.authUser, authController.getMeController);
 
-module.exports = authRouter;
-
-
+export = authRouter;
