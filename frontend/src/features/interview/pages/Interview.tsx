@@ -9,8 +9,9 @@ const NAV_ITEMS = [
     {
         id: 'technical',
         label: 'Technical Questions',
+        shortLabel: 'Technical',
         icon: (
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <svg className="h-3.5 w-3.5 min-[375px]:h-4 min-[375px]:w-4 xl:h-4 xl:w-4" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <polyline points="16 18 22 12 16 6" />
                 <polyline points="8 6 2 12 8 18" />
             </svg>
@@ -19,8 +20,9 @@ const NAV_ITEMS = [
     {
         id: 'behavioral',
         label: 'Behavioral Questions',
+        shortLabel: 'Behavioral',
         icon: (
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <svg className="h-4 w-4 min-[375px]:h-5 min-[375px]:w-5 xl:h-4 xl:w-4" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
             </svg>
         )
@@ -28,8 +30,9 @@ const NAV_ITEMS = [
     {
         id: 'roadmap',
         label: 'Road Map',
+        shortLabel: 'Road Map',
         icon: (
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <svg className="h-4 w-4 min-[375px]:h-5 min-[375px]:w-5 xl:h-4 xl:w-4" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <polygon points="3 11 22 2 13 21 11 13 3 11" />
             </svg>
         )
@@ -52,7 +55,7 @@ const QuestionCard = ({ item, index }: QuestionCardProps) => {
         <div className="overflow-hidden rounded-[0.6rem] border border-border bg-panel transition-colors duration-200 hover:border-[#3e4a60]">
 
             <div
-                className="flex cursor-pointer select-none items-start gap-3 px-4 py-[0.9rem]"
+                className="flex cursor-pointer select-none items-start gap-3 px-3 py-3 md:px-4 md:py-[0.9rem]"
                 onClick={() => setOpen(o => !o)}
             >
                 <span className="mt-0.5 shrink-0 rounded-[0.3rem] border border-[#ff2d78]/20 bg-[#ff2d78]/10 px-[0.4rem] py-[0.15rem] text-[0.7rem] font-bold text-[#ff2d78]">
@@ -106,26 +109,26 @@ type RoadMapDayProps = {
 }
 
 const RoadMapDay = ({ day }: RoadMapDayProps) => (
-    <div className="relative flex flex-col gap-2 py-3 pl-14">
+    <div className="relative flex min-w-0 flex-col gap-2 py-3 pl-12 md:pl-14">
 
         {/* Timeline Dot */}
-        <span className="absolute left-5.25 top-[1.05rem] h-3.5 w-3.5 rounded-full border-2 border-[#ff2d78] bg-card" />
+        <span className="absolute left-3 top-[1.05rem] h-3.5 w-3.5 rounded-full border-2 border-[#ff2d78] bg-card md:left-5.25" />
 
-        <div className="flex items-center gap-[0.6rem]">
-            <span className="rounded-full border border-[#ff2d78]/25 bg-[#ff2d78]/10 px-2 py-[0.1rem] text-[0.7rem] font-bold text-[#ff2d78]">
+        <div className="flex min-w-0 items-start gap-2 md:gap-[0.6rem]">
+            <span className="inline-flex w-fit shrink-0 items-center whitespace-nowrap rounded-full border border-[#ff2d78]/25 bg-[#ff2d78]/10 px-2 py-1 text-[0.65rem] font-bold leading-none text-[#ff2d78] md:text-[0.68rem] xl:text-[0.7rem]">
                 Day {day.day}
             </span>
 
-            <h3 className="m-0 text-[0.95rem] font-semibold text-text-primary">
+            <h3 className="m-0 min-w-0 flex-1 wrap-break-word text-sm font-semibold leading-snug text-text-primary xl:text-[0.95rem]">
                 {day.focus}
             </h3>
         </div>
 
-        <ul className="m-0 flex list-none flex-col gap-[0.35rem] p-0">
+        <ul className="m-0 flex min-w-0 list-none flex-col gap-[0.35rem] p-0">
             {day.tasks.map((task, i) => (
                 <li
                     key={i}
-                    className="flex items-start gap-2 text-[0.845rem] leading-normal text-[#969da6]"
+                    className="flex min-w-0 items-start gap-2 wrap-break-word text-[0.8rem] leading-relaxed text-[#969da6] xl:text-[0.845rem]"
                 >
                     <span className="mt-2 h-1.25 w-1.25 shrink-0 rounded-full bg-text-muted" />
                     {task}
@@ -300,16 +303,16 @@ const Interview = () => {
     }
 
     return (
-        <div className="flex min-h-screen w-full items-stretch box-border bg-page p-6 font-sans text-text-primary">
+        <div className="box-border flex min-h-screen w-full items-stretch bg-page p-3 font-sans text-text-primary md:p-4 xl:p-6">
 
-            <div className="mx-auto flex w-full max-w-7xl justify-between rounded-2xl border border-border bg-card">
+            <div className="mx-auto flex w-full max-w-7xl flex-col gap-4 rounded-2xl border border-border bg-card xl:flex-row xl:justify-between xl:gap-0">
 
                 {/* ── Left Nav ── */}
 
-                <nav className="flex w-55 shrink-0 flex-col justify-between gap-1 px-4 py-7">
+                <nav className="contents xl:flex xl:w-55 xl:shrink-0 xl:flex-col xl:justify-between xl:gap-1 xl:px-4 xl:py-7">
 
-                    <div className="nav-content">
-                        <p className="mb-2 px-3 text-[0.7rem] font-semibold uppercase tracking-[0.08em] text-text-muted">
+                    <div className="nav-content order-2 grid w-full grid-cols-3 gap-2 px-4 xl:order-0 xl:block xl:w-auto xl:px-0">
+                        <p className="mb-6 hidden px-3 text-[0.7rem] font-semibold uppercase tracking-[0.08em] text-text-muted xl:block">
                             Sections
                         </p>
 
@@ -317,8 +320,8 @@ const Interview = () => {
                             <button
                                 key={item.id}
                                 type="button"
-                                className={`flex w-full cursor-pointer items-center gap-[0.6rem] rounded-lg border-0 bg-transparent px-3 py-[0.65rem] text-left font-sans text-sm transition-colors duration-150 hover:bg-panel hover:text-text-primary ${activeNav === item.id
-                                    ? 'bg-[#ff2d78]/10 text-[#ff2d78]'
+                                className={`flex min-w-0 w-full mb-2 cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border-0 bg-transparent px-2 py-2 text-center font-sans text-[0.65rem] transition-colors duration-150 hover:bg-panel hover:text-text-primary md:flex-row md:gap-2 md:px-3 md:py-3 md:text-sm xl:justify-start xl:gap-[0.6rem] xl:px-3 xl:py-[0.65rem] xl:text-left ${activeNav === item.id
+                                    ? 'bg-linear-to-br from-[#ff2d78] to-[#e6005f] text-white shadow-[0_5px_18px_rgba(255,45,120,0.2)]'
                                     : 'text-text-muted'
                                     }`}
                                 onClick={() => setActiveNav(item.id)}
@@ -327,12 +330,14 @@ const Interview = () => {
                                     {item.icon}
                                 </span>
 
-                                {item.label}
+                                <span className="min-[375px]:hidden whitespace-nowrap xl:hidden">{item.shortLabel}</span>
+                                <span className="hidden min-[375px]:inline xl:hidden whitespace-nowrap">{item.label}</span>
+                                <span className="hidden xl:inline whitespace-nowrap">{item.label}</span>
                             </button>
                         ))}
                     </div>
 
-                    <div className="mt-auto flex w-full flex-col gap-[0.65rem]">
+                    <div className="order-4 mt-0 flex w-full flex-col gap-[0.65rem] px-4 pb-4 xl:order-0 xl:mt-auto xl:px-0 xl:pb-0">
 
                         {/* Preview Button - Visible only after PDF generation */}
 
@@ -340,7 +345,7 @@ const Interview = () => {
                             <button
                                 type="button"
                                 onClick={handlePreviewResume}
-                                className="flex w-full items-center cursor-pointer justify-center gap-2 rounded-xl border border-white/15 bg-white/4 px-[0.2rem] py-4 text-inherit transition-all duration-200 ease-in-out hover:scale-[1.02] hover:shadow-[0_5px_18px_rgba(255,255,255,0.12)] active:scale-[0.98]"
+                                className="order-2 flex w-full items-center cursor-pointer justify-center gap-2 rounded-xl border border-white/15 bg-white/4 px-[0.2rem] py-4 text-inherit transition-all duration-200 ease-in-out hover:scale-[1.02] hover:shadow-[0_5px_18px_rgba(255,255,255,0.12)] active:scale-[0.98] xl:order-1"
                             >
                                 <svg
                                     width="17"
@@ -367,7 +372,7 @@ const Interview = () => {
                             onClick={resumeUrl ? handleDownloadResume : handleGenerateResume}
                             disabled={resumeLoading}
                             aria-busy={resumeLoading}
-                            className={`relative flex w-full items-center cursor-pointer justify-center rounded-xl bg-linear-to-br from-[#ff2d78] to-[#e6005f] px-[0.2rem] py-4 text-sm font-semibold text-white transition-all duration-200 ease-in-out hover:scale-[1.02] hover:shadow-[0_5px_18px_rgba(255,45,120,0.25)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-alt disabled:cursor-wait disabled:opacity-100 ${resumeLoading
+                            className={`relative order-1 flex w-full items-center cursor-pointer justify-center rounded-xl bg-linear-to-br from-[#ff2d78] to-[#e6005f] px-[0.2rem] py-4 text-sm font-semibold text-white transition-all duration-200 ease-in-out hover:scale-[1.02] hover:shadow-[0_5px_18px_rgba(255,45,120,0.25)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-alt disabled:cursor-wait disabled:opacity-100 xl:order-2 ${resumeLoading
                                 ? 'animate-[resume-glow_1.6s_ease-in-out_infinite] motion-reduce:animate-none'
                                 : ''
                                 }`}
@@ -406,7 +411,7 @@ const Interview = () => {
                                         viewBox="0 0 24 24"
                                         fill="currentColor"
                                     >
-                                        <path d="M10.6144 17.7956 11.492 15.7854C12.2731 13.9966 13.6789 12.5726 15.4325 11.7942L17.8482 10.7219C18.6162 10.381 18.6162 9.26368 17.8482 8.92277L15.5079 7.88394C13.7092 7.08552 12.2781 5.60881 11.5105 3.75894L10.6215 1.61673C10.2916.821765 9.19319.821767 8.8633 1.61673L7.97427 3.75892C7.20657 5.60881 5.77553 7.08552 3.97685 7.88394L1.63658 8.92277C.868537 9.26368.868536 10.381 1.63658 10.7219L4.0523 11.7942C5.80589 12.5726 7.21171 13.996 7.99275 15.7854L8.8704 17.7956C9.20776 18.5682 10.277 18.5682 10.6144 17.7956Z" />
+                                        <path d="M10.6144 17.7956 11.492 15.7854C12.2731 13.9966 13.6789 12.5726 15.4325 11.7942L17.8482 10.7219C18.6162 10.381 18.6162 9.26368 17.8482 8.92277L15.5079 7.88394C13.7092 7.08552 12.2781 5.60881 11.5105 3.75894L10.6215 1.61673C10.2916.821765 9.19319.821767 8.8633 1.61673L7.97427 3.75892C7.20657 5.60881 5.77553 5.60881 3.97685 7.88394L1.63658 8.92277C.868537 9.26368.868536 10.381 1.63658 10.7219L4.0523 11.7942C5.80589 12.5726 7.21171 13.996 7.99275 15.7854L8.8704 17.7956C9.20776 18.5682 10.277 10.277 10.6144 17.7956Z" />
                                     </svg>
 
                                     Generate AI Resume
@@ -418,7 +423,7 @@ const Interview = () => {
                             type="button"
                             onClick={handleLogoutClick}
                             disabled={logoutLoading}
-                            className="flex w-full items-center cursor-pointer justify-center gap-2 rounded-xl border border-severity-high/20 bg-severity-high/6 px-4 py-[0.85rem] text-[#ff6b6b] transition-all duration-200 ease-in-out hover:scale-[1.02] hover:border-severity-high/40 hover:bg-severity-high/12 hover:shadow-[0_5px_18px_rgba(255,77,77,0.15)] active:scale-[0.98] disabled:cursor-wait disabled:opacity-70"
+                            className="order-3 flex w-full items-center cursor-pointer justify-center gap-2 rounded-xl border border-severity-high/20 bg-severity-high/6 px-4 py-[0.85rem] text-[#ff6b6b] transition-all duration-200 ease-in-out hover:scale-[1.02] hover:border-severity-high/40 hover:bg-severity-high/12 hover:shadow-[0_5px_18px_rgba(255,77,77,0.15)] active:scale-[0.98] disabled:cursor-wait disabled:opacity-70 xl:order-3"
                         >
                             <svg
                                 width="16"
@@ -439,7 +444,7 @@ const Interview = () => {
                         </button>
 
                         {logoutError && (
-                            <p className="m-0 text-center text-xs text-[#ff6b6b]" role="alert">
+                            <p className="order-5 m-0 text-center text-xs text-[#ff6b6b]" role="alert">
                                 {logoutError}
                             </p>
                         )}
@@ -447,7 +452,7 @@ const Interview = () => {
                         {/* Error Message */}
 
                         {resumeError && (
-                            <p className="m-0 text-center text-xs text-[#ff6b6b]" role="alert">
+                            <p className="order-6 m-0 text-center text-xs text-[#ff6b6b]" role="alert">
                                 {resumeError}
                             </p>
                         )}
@@ -455,16 +460,16 @@ const Interview = () => {
                     </div>
                 </nav>
 
-                <div className="w-px shrink-0 bg-border" />
+                <div className="hidden w-px shrink-0 bg-border xl:block" />
 
                 {/* ── Center Content ── */}
 
-                <main className="max-h-[calc(100vh-3rem)] flex-1 items-start overflow-y-auto px-8 pb-20 pt-7 [&::-webkit-scrollbar]:hidden">
+                <main className="order-3 max-h-none min-w-0 w-full flex-1 items-start overflow-visible px-4 pb-6 pt-5 [&::-webkit-scrollbar]:hidden md:px-6 md:pb-8 md:pt-6 xl:order-0 xl:max-h-[calc(100vh-3rem)] xl:overflow-y-auto xl:px-8 xl:pb-20 xl:pt-7">
 
                     {activeNav === 'technical' && (
                         <section className="min-h-full">
-                            <div className="mb-6 flex items-baseline gap-3 border-b border-border pb-4">
-                                <h2 className="m-0 text-[1.1rem] font-bold text-text-primary">
+                            <div className="mb-6 flex flex-wrap items-baseline gap-3 border-b border-border pb-4">
+                                <h2 className="m-0 text-base font-bold text-text-primary md:text-[1.1rem]">
                                     Technical Questions
                                 </h2>
 
@@ -483,8 +488,8 @@ const Interview = () => {
 
                     {activeNav === 'behavioral' && (
                         <section className="min-h-full">
-                            <div className="mb-6 flex items-baseline gap-3 border-b border-border pb-4">
-                                <h2 className="m-0 text-[1.1rem] font-bold text-text-primary">
+                            <div className="mb-6 flex flex-wrap items-baseline gap-3 border-b border-border pb-4">
+                                <h2 className="m-0 text-base font-bold text-text-primary md:text-[1.1rem]">
                                     Behavioral Questions
                                 </h2>
 
@@ -503,8 +508,8 @@ const Interview = () => {
 
                     {activeNav === 'roadmap' && (
                         <section className="min-h-full">
-                            <div className="mb-6 flex items-baseline gap-3 border-b border-border pb-4">
-                                <h2 className="m-0 text-[1.1rem] font-bold text-text-primary">
+                            <div className="mb-6 flex flex-wrap items-baseline gap-3 border-b border-border pb-4">
+                                <h2 className="m-0 text-base font-bold text-text-primary md:text-[1.1rem]">
                                     Preparation Road Map
                                 </h2>
 
@@ -517,7 +522,7 @@ const Interview = () => {
 
                                 {/* Vertical Timeline Line */}
 
-                                <div className="absolute bottom-0 left-7 top-0 w-0.5 rounded-sm bg-linear-to-b from-[#ff2d78] to-[#ff2d78]/10" />
+                                <div className="absolute bottom-0 left-5 top-0 w-0.5 rounded-sm bg-linear-to-b from-[#ff2d78] to-[#ff2d78]/10 md:left-7" />
 
                                 {report.preparationPlan.map((day) => (
                                     <RoadMapDay key={day.day} day={day} />
@@ -528,15 +533,15 @@ const Interview = () => {
 
                 </main>
 
-                <div className="w-px shrink-0 bg-border" />
+                <div className="hidden w-px shrink-0 bg-border xl:block" />
 
                 {/* ── Right Sidebar ── */}
 
-                <aside className="flex w-60 shrink-0 flex-col gap-5 px-5 py-7">
+                <aside className="order-1 flex w-full shrink-0 flex-col gap-5 rounded-xl border border-border bg-panel/30 px-4 py-5 md:flex-row md:items-stretch md:gap-4 xl:order-0 xl:w-60 xl:flex-col xl:rounded-none xl:border-0 xl:bg-transparent xl:px-5 xl:py-7">
 
                     {/* Match Score */}
 
-                    <div className="flex flex-col items-center gap-[0.6rem]">
+                    <div className="flex flex-col items-center gap-[0.6rem] md:w-2/5 md:flex-none md:border-r md:border-border md:pr-4 xl:w-auto xl:border-0 xl:pr-0">
 
                         <p className="m-0 w-full self-start text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-text-muted">
                             Match Score
@@ -565,11 +570,11 @@ const Interview = () => {
 
                     </div>
 
-                    <div className="h-px w-full bg-border" />
+                    <div className="h-px w-full bg-border md:hidden xl:block" />
 
                     {/* Skill Gaps */}
 
-                    <div className="flex flex-col gap-3">
+                    <div className="flex min-w-0 flex-col gap-3 md:flex-1 md:pl-1 xl:flex-none xl:pl-0">
 
                         <p className="m-0 text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-text-muted">
                             Skill Gaps

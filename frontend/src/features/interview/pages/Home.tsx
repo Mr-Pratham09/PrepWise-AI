@@ -120,21 +120,21 @@ const Home = () => {
     }
 
     return (
-        <div className="flex min-h-screen w-full flex-col items-center justify-center gap-8 bg-page px-6 py-12 font-sans text-text-primary">
+        <div className="flex min-h-screen w-full flex-col items-center justify-center gap-6 bg-page px-4 py-8 font-sans text-text-primary md:gap-8 md:px-6 md:py-12">
 
             {/* Page Header */}
-            <header className="text-center">
+            <header className="w-full text-center">
 
-                <p className="mb-2 text-[1.8rem] font-semibold tracking-[0.02em] text-text-primary">
+                <p className="mb-2 text-xl font-semibold tracking-[0.02em] text-text-primary md:text-[1.8rem]">
                     Welcome, {user?.name}!
                 </p>
 
-                <h1 className="mb-2 text-[2.25rem] leading-[normal] font-bold text-text-primary">
+                <h1 className="mb-2 text-2xl leading-normal font-bold text-text-primary md:text-[2.25rem]">
                     Create Your Custom{" "}
                     <span className="text-accent">Interview Plan</span>
                 </h1>
 
-                <p className="mx-auto max-w-120 text-[0.95rem] leading-[1.6] text-text-muted">
+                <p className="mx-auto max-w-120 text-sm leading-[1.6] text-text-muted md:text-[0.95rem]">
                     Let our AI analyze the job requirements and your unique
                     profile to build a winning strategy.
                 </p>
@@ -144,10 +144,10 @@ const Home = () => {
             {/* Main Card */}
             <div className="w-full max-w-225 overflow-hidden rounded-2xl border border-border bg-card">
 
-                <div className="flex min-h-130">
+                <div className="flex min-h-0 flex-col md:min-h-130 md:flex-row">
 
                     {/* Left Panel - Job Description */}
-                    <div className="relative flex-1 flex flex-col gap-4 p-6">
+                    <div className="relative flex min-w-0 flex-col gap-4 p-4 md:flex-1 md:p-6">
 
                         <div className="mb-1 flex items-center gap-2">
 
@@ -175,7 +175,7 @@ const Home = () => {
                                 </svg>
                             </span>
 
-                            <h2 className="flex-1 text-base leading-[normal] font-semibold text-text-primary">
+                            <h2 className="flex-1 text-sm leading-normal font-semibold text-text-primary md:text-base">
                                 Target Job Description
                             </h2>
 
@@ -190,22 +190,22 @@ const Home = () => {
                             onChange={(e) => {
                                 setJobDescription(e.target.value);
                             }}
-                            className="w-full flex-1 resize-none rounded-lg border border-border bg-input px-4 py-3 font-sans text-sm leading-normal text-text-primary outline-none transition-colors duration-200 placeholder:text-text-muted focus:border-accent"
-                            placeholder={`Paste the full job description here...\ne.g. 'Senior Frontend Engineer at Google requires proficiency in React, TypeScript, and large-scale system design...' or 'Marketing Manager requires expertise in SEO, campaign strategy, and brand management...' or 'Data Analyst requires proficiency in SQL, Excel, and data visualization...' or 'Sales Executive requires lead generation, client relationship management, and negotiation skills...`}
+                            className="h-64 w-full resize-none rounded-lg border border-border bg-input px-3 py-3 font-sans text-sm leading-normal text-text-primary outline-none transition-colors duration-200 placeholder:text-text-muted focus:border-accent md:h-auto md:flex-1 md:px-4 placeholder:text-xs md:placeholder:text-sm"
+                            placeholder={`Paste the full job description here...\ne.g. 'Senior Frontend Engineer at Google requires proficiency in React, TypeScript, and large-scale system design...' or 'Marketing Manager requires expertise in SEO, campaign strategy, and brand management...' or 'Data Analyst requires proficiency in SQL, Excel, and data visualization...' or 'Sales Executive requires lead generation, client relationship management, and negotiation skills...'`}
                             maxLength={5000}
                         />
 
-                        <div className="absolute right-8 bottom-9 text-xs text-text-muted">
+                        <div className="absolute right-5 bottom-7 text-xs text-text-muted md:right-8 md:bottom-9">
                             {jobDescription.length} / 5000 chars
                         </div>
 
                     </div>
 
                     {/* Vertical Divider */}
-                    <div className="w-px shrink-0 bg-border" />
+                    <div className="h-px w-full shrink-0 bg-border md:h-auto md:w-px" />
 
                     {/* Right Panel - Profile */}
-                    <div className="flex flex-1 flex-col gap-3 p-6">
+                    <div className="flex min-w-0 flex-col gap-3 p-4 md:flex-1 md:p-6">
 
                         <div className="mb-1 flex items-center gap-2">
 
@@ -226,7 +226,7 @@ const Home = () => {
                                 </svg>
                             </span>
 
-                            <h2 className="flex-1 text-base leading-[normal] font-semibold text-text-primary">
+                            <h2 className="flex-1 text-sm leading-normal font-semibold text-text-primary md:text-base">
                                 Your Profile
                             </h2>
 
@@ -235,7 +235,7 @@ const Home = () => {
                         {/* Upload Resume */}
                         <div className="flex flex-col gap-2">
 
-                            <label className="mb-1 flex items-center gap-2 text-sm font-medium text-text-primary">
+                            <label className="mb-1 flex flex-wrap items-center gap-2 text-sm font-medium text-text-primary">
                                 Upload Resume
 
                                 <span className="rounded-[0.3rem] border border-[rgba(255,45,120,0.3)] bg-[rgba(255,45,120,0.15)] px-2 py-[0.15rem] text-[0.7rem] font-semibold tracking-[0.03em] text-badge-best uppercase">
@@ -246,7 +246,7 @@ const Home = () => {
                             {resumeFile ? (
 
                                 <div
-                                    className="flex cursor-default flex-col gap-[0.35rem] rounded-[0.6rem] border-2 border-solid border-[rgba(63,185,80,0.5)] bg-[rgba(63,185,80,0.04)] p-6 text-left"
+                                    className="flex cursor-default flex-col gap-[0.35rem] rounded-[0.6rem] border-2 border-solid border-[rgba(63,185,80,0.5)] bg-[rgba(63,185,80,0.04)] p-4 text-left md:p-6"
                                     onDragOver={(e) => e.preventDefault()}
                                     onDrop={handleResumeDrop}
                                 >
@@ -272,11 +272,11 @@ const Home = () => {
 
                                         <div className="flex min-w-0 flex-1 flex-col gap-[0.3rem]">
 
-                                            <p className="m-0 wrap-anywhere text-sm leading-[normal] font-medium text-text-primary">
+                                            <p className="m-0 wrap-anywhere text-sm leading-normal font-medium text-text-primary">
                                                 {resumeFile.name}
                                             </p>
 
-                                            <p className="m-0 text-xs leading-[normal] text-text-muted">
+                                            <p className="m-0 text-xs leading-normal text-text-muted">
                                                 {formatFileSize(resumeFile.size)}
                                                 {" · "}
                                                 {resumeFile.name.toLowerCase().endsWith(".pdf")
@@ -294,14 +294,14 @@ const Home = () => {
 
                                             <label
                                                 htmlFor="resume"
-                                                className="cursor-pointer font-sans text-xs leading-[normal] font-medium text-accent"
+                                                className="cursor-pointer font-sans text-xs leading-normal font-medium text-accent"
                                             >
                                                 Change
                                             </label>
 
                                             <button
                                                 type="button"
-                                                className="cursor-pointer border-0 bg-transparent p-0 font-sans text-xs leading-[normal] font-medium text-text-muted transition-colors duration-200 hover:text-[#ff6b6b]"
+                                                className="cursor-pointer border-0 bg-transparent p-0 font-sans text-xs leading-normal font-medium text-text-muted transition-colors duration-200 hover:text-[#ff6b6b]"
                                                 onClick={handleRemoveResume}
                                             >
                                                 Remove
@@ -316,7 +316,7 @@ const Home = () => {
                             ) : (
 
                                 <label
-                                    className="flex cursor-pointer flex-col items-center justify-center gap-[0.35rem] rounded-[0.6rem] border-2 border-dashed border-border bg-input px-4 py-6 transition-[border-color,background-color] duration-200 hover:border-accent hover:bg-[rgba(255,45,120,0.05)]"
+                                    className="flex cursor-pointer flex-col items-center justify-center gap-[0.35rem] rounded-[0.6rem] border-2 border-dashed border-border bg-input px-3 py-5 transition-[border-color,background-color] duration-200 hover:border-accent hover:bg-[rgba(255,45,120,0.05)] md:px-4 md:py-6"
                                     htmlFor="resume"
                                     onDragOver={(e) => e.preventDefault()}
                                     onDrop={handleResumeDrop}
@@ -400,14 +400,14 @@ const Home = () => {
                                 }}
                                 id="selfDescription"
                                 name="selfDescription"
-                                className="h-24 w-full resize-none rounded-lg border border-border bg-input px-4 py-3 font-sans text-sm leading-normal text-text-primary outline-none transition-colors duration-200 placeholder:text-text-muted focus:border-accent"
+                                className="h-28 w-full resize-none rounded-lg border border-border bg-input px-3 py-3 font-sans text-sm leading-normal text-text-primary outline-none transition-colors duration-200 placeholder:text-text-muted focus:border-accent md:h-24 md:px-4 placeholder:text-xs md:placeholder:text-sm"
                                 placeholder="Briefly describe your experience, key skills, and years of experience if you don't have a resume handy..."
                             />
 
                         </div>
 
                         {/* Info Box */}
-                        <div className="flex items-start gap-[0.6rem] rounded-lg border border-info-border bg-info-bg px-4 py-3">
+                        <div className="flex items-start gap-[0.6rem] rounded-lg border border-info-border bg-info-bg px-3 py-3 md:px-4">
 
                             <span className="mt-px shrink-0 text-[#4a90e2]">
                                 <svg
@@ -437,7 +437,7 @@ const Home = () => {
                                 </svg>
                             </span>
 
-                            <p className="m-0 text-[0.8rem] leading-normaltext-[#8ab4f8]">
+                            <p className="m-0 text-[0.8rem] leading-normal text-[#8ab4f8]">
                                 Either a{" "}
                                 <strong className="font-semibold text-text-primary">
                                     Resume
@@ -456,9 +456,9 @@ const Home = () => {
                 </div>
 
                 {/* Card Footer */}
-                <div className="flex items-center justify-between border-t border-border px-6 py-4">
+                <div className="flex flex-col items-stretch gap-3 border-t border-border px-4 py-4 md:flex-row md:items-center md:justify-between md:px-6 md:py-4">
 
-                    <span className="text-[0.8rem] text-text-muted">
+                    <span className="text-center text-xs text-text-muted md:text-left md:text-[0.8rem]">
                         AI-Powered Strategy Generation &bull; Typically under 2 min
                     </span>
 
@@ -466,7 +466,7 @@ const Home = () => {
                         onClick={handleGenerateReport}
                         disabled={isGeneratingReport}
                         aria-busy={isGeneratingReport}
-                        className="flex cursor-pointer items-center gap-2 rounded-lg border-0 bg-[linear-gradient(135deg,#ff2d78_0%,#f90059_100%)] px-6 py-3 font-sans text-[0.9rem] font-semibold text-white transition-all duration-200 ease-in-out hover:scale-[1.02] hover:shadow-[0_5px_18px_rgba(255,45,120,0.25)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-alt disabled:cursor-wait"
+                        className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg border-0 bg-[linear-gradient(135deg,#ff2d78_0%,#f90059_100%)] px-4 py-3 font-sans text-sm font-semibold text-white transition-all duration-200 ease-in-out hover:scale-[1.02] hover:shadow-[0_5px_18px_rgba(255,45,120,0.25)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-alt disabled:cursor-wait md:w-auto md:px-6"
                     >
                         <svg
                             className="mt-1"
@@ -489,11 +489,11 @@ const Home = () => {
             {reports.length > 0 && (
                 <section className="flex w-full min-w-0 max-w-225 flex-col gap-3">
 
-                    <h2 className="m-0 text-2xl leading-[normal] font-bold text-text-primary">
+                    <h2 className="m-0 text-xl leading-normal font-bold text-text-primary md:text-2xl">
                         My Recent Interview Plans
                     </h2>
 
-                    <ul className="flex w-full max-w-full flex-nowrap gap-3 overflow-x-auto overflow-y-hidden pb-3 [scrollbar-color:#454b59_transparent] scrollbar-thin scroll-smooth [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-[10px] [&::-webkit-scrollbar-thumb]:bg-[#454b59] [&::-webkit-scrollbar-thumb:hover]:bg-text-muted">
+                    <ul className="flex w-full max-w-full flex-col gap-3 pb-3 md:flex-row md:flex-nowrap md:overflow-x-auto md:gap-3 md:scrollbar-thin md:scroll-smooth md:[scrollbar-color:#454b59_transparent] md:[&::-webkit-scrollbar]:h-1.5 md:[&::-webkit-scrollbar-track]:bg-transparent md:[&::-webkit-scrollbar-thumb]:rounded-[10px] md:[&::-webkit-scrollbar-thumb]:bg-[#454b59] md:[&::-webkit-scrollbar-thumb:hover]:bg-text-muted">
 
                         {reports.map(report => {
                             const mathScore = report.matchScore ?? 0;
@@ -508,19 +508,19 @@ const Home = () => {
                             return (
                                 <li
                                     key={report._id}
-                                    className="flex min-w-47.5 flex-[0_0_190px] cursor-pointer flex-col gap-2 rounded-lg border border-border bg-card p-4"
+                                    className="flex w-full min-w-0 flex-none cursor-pointer flex-col gap-2 rounded-lg border border-border bg-card p-4 md:min-w-47.5 md:flex-[0_0_190px]"
                                     onClick={() => navigate(`/interview/${report._id}`)}
                                 >
 
-                                    <h3 className="m-0 text-[1.17em] leading-[normal] font-bold text-text-primary">
+                                    <h3 className="m-0 wrap-break-word text-base leading-normal font-bold text-text-primary md:text-[1.17em]">
                                         {report.title || 'Untitled Position'}
                                     </h3>
 
-                                    <p className="m-0 text-base leading-[normal] text-text-muted">
+                                    <p className="m-0 text-sm leading-normal text-text-muted md:text-base">
                                         Generated on {new Date(report.createdAt).toLocaleDateString()}
                                     </p>
 
-                                    <p className={`m-0 text-[0.8rem] leading-[normal] font-semibold ${scoreColor}`}>
+                                    <p className={`m-0 text-[0.8rem] leading-normal font-semibold ${scoreColor}`}>
                                         Match Score: {report.matchScore}%
                                     </p>
 
@@ -534,25 +534,25 @@ const Home = () => {
             )}
 
             {/* Page Footer */}
-            <footer className="flex gap-6">
+            <footer className="flex flex-wrap justify-center gap-x-5 gap-y-2 md:gap-6">
 
                 <a
                     href="#"
-                    className="text-[0.8rem] text-text-muted no-underline transition-colors duration-200 hover:text-text-primary"
+                    className="text-xs text-text-muted no-underline transition-colors duration-200 hover:text-text-primary md:text-[0.8rem]"
                 >
                     Privacy Policy
                 </a>
 
                 <a
                     href="#"
-                    className="text-[0.8rem] text-text-muted no-underline transition-colors duration-200 hover:text-text-primary"
+                    className="text-xs text-text-muted no-underline transition-colors duration-200 hover:text-text-primary md:text-[0.8rem]"
                 >
                     Terms of Service
                 </a>
 
                 <a
                     href="#"
-                    className="text-[0.8rem] text-text-muted no-underline transition-colors duration-200 hover:text-text-primary"
+                    className="text-xs text-text-muted no-underline transition-colors duration-200 hover:text-text-primary md:text-[0.8rem]"
                 >
                     Help Center
                 </a>
@@ -560,7 +560,7 @@ const Home = () => {
             </footer>
 
         </div>
-    )
+    );
 };
 
 export default Home

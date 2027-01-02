@@ -8,7 +8,7 @@ type RegisterErrors = {
     username: string;
     email: string;
     password: string;
-}
+};
 
 const Register = () => {
 
@@ -166,29 +166,33 @@ const Register = () => {
     };
 
     return (
-        <main className="box-border flex min-h-screen w-full items-center justify-center bg-page px-4 py-8 font-sans text-text-primary">
-            <div className="flex w-full min-w-0 max-w-140 flex-col gap-6 rounded-[1.25rem] border border-[rgba(230,237,243,0.12)] bg-card p-8 shadow-[0_0_0_1px_rgba(230,237,243,0.03),0_12px_35px_rgba(0,0,0,0.35),0_0_30px_rgba(255,45,120,0.07)]">
+        <main className="box-border flex min-h-screen w-full items-center justify-center bg-page px-5 py-5 font-sans text-text-primary min-[375px]:px-6 min-[425px]:px-7 md:px-5 md:py-7 lg:px-4 lg:py-6 xl:py-8">
+
+            <div className="flex w-full min-w-0 max-w-68 flex-col gap-3 rounded-[1.25rem] border border-[rgba(230,237,243,0.12)] bg-card p-3 shadow-[0_0_0_1px_rgba(230,237,243,0.03),0_12px_35px_rgba(0,0,0,0.35),0_0_30px_rgba(255,45,120,0.07)] min-[375px]:max-w-74 min-[375px]:gap-3.5 min-[375px]:p-3.5 min-[425px]:max-w-80 min-[425px]:gap-4 min-[425px]:p-4 md:max-w-132 md:gap-5 md:p-7 lg:max-w-132 lg:gap-4 lg:p-6 xl:max-w-140 xl:gap-6 xl:p-8">
 
                 <div className="flex flex-col gap-2">
-                    <h1 className="m-0 text-center text-[1.8rem] font-semibold leading-[normal] text-text-primary">
+
+                    <h1 className="m-0 text-center text-xl font-semibold leading-normal text-text-primary min-[375px]:text-2xl min-[425px]:text-2xl md:text-3xl xl:text-[1.8rem]">
                         Create Account
                     </h1>
 
-                    <p className="m-0 text-center text-[0.9rem] text-text-muted">
+                    <p className="m-0 text-center text-xs text-text-muted min-[375px]:text-xs min-[425px]:text-sm md:text-sm xl:text-sm">
                         Start your interview preparation journey.
                     </p>
+
                 </div>
 
                 <form
-                    className="grid grid-cols-2 gap-5"
+                    className="flex flex-col gap-3.5 min-[425px]:gap-4 md:grid md:grid-cols-2 md:gap-5 lg:gap-4 xl:gap-5"
                     onSubmit={handleSubmit}
                     noValidate
                 >
 
-                    <div className="flex min-w-0 flex-col gap-[0.55rem]">
+                    <div className="flex min-w-0 flex-col gap-1.5 min-[425px]:gap-2">
+
                         <label
                             htmlFor="name"
-                            className="text-[0.95rem] font-medium text-text-primary"
+                            className="text-xs font-medium text-text-primary min-[375px]:text-sm md:text-sm xl:text-[0.95rem]"
                         >
                             Full Name
                         </label>
@@ -204,24 +208,26 @@ const Register = () => {
                             required
                             aria-invalid={Boolean(errors.name)}
                             aria-describedby="name-error"
-                            className="w-full rounded-xl border border-[rgba(230,237,243,0.28)] bg-transparent px-[0.9rem] py-[0.65rem] font-sans text-[0.9rem] text-text-primary outline-none transition-[border-color,box-shadow] duration-200 ease-in-out placeholder:text-text-muted focus:border-accent focus:shadow-[0_0_0_3px_rgba(255,45,120,0.12)] aria-invalid:border-[#ff6b6b] aria-invalid:focus:border-[#ff6b6b] aria-invalid:focus:shadow-[0_0_0_3px_rgba(255,107,107,0.12)]"
+                            className="w-full rounded-xl border border-[rgba(230,237,243,0.28)] bg-transparent px-3 py-2 font-sans text-xs text-text-primary outline-none transition-[border-color,box-shadow] duration-200 ease-in-out placeholder:text-text-muted focus:border-accent focus:shadow-[0_0_0_3px_rgba(255,45,120,0.12)] aria-invalid:border-[#ff6b6b] aria-invalid:focus:border-[#ff6b6b] aria-invalid:focus:shadow-[0_0_0_3px_rgba(255,107,107,0.12)] min-[375px]:text-sm min-[425px]:px-3.5 min-[425px]:py-2.5 md:text-sm xl:text-sm"
                         />
 
                         {errors.name && (
                             <span
-                                className="mt-[-0.15rem] text-[0.8rem] leading-[1.4] text-[#ff6b6b]"
+                                className="mt-[-0.15rem] text-xs leading-[1.4] text-[#ff6b6b] md:text-sm"
                                 id="name-error"
                                 role="alert"
                             >
                                 {errors.name}
                             </span>
                         )}
+
                     </div>
 
-                    <div className="flex min-w-0 flex-col gap-[0.55rem]">
+                    <div className="flex min-w-0 flex-col gap-1.5 min-[425px]:gap-2">
+
                         <label
                             htmlFor="username"
-                            className="text-[0.95rem] font-medium text-text-primary"
+                            className="text-xs font-medium text-text-primary min-[375px]:text-sm md:text-sm xl:text-[0.95rem]"
                         >
                             Username
                         </label>
@@ -237,24 +243,26 @@ const Register = () => {
                             required
                             aria-invalid={Boolean(errors.username)}
                             aria-describedby="username-error"
-                            className="w-full rounded-xl border border-[rgba(230,237,243,0.28)] bg-transparent px-[0.9rem] py-[0.65rem] font-sans text-[0.9rem] text-text-primary outline-none transition-[border-color,box-shadow] duration-200 ease-in-out placeholder:text-text-muted focus:border-accent focus:shadow-[0_0_0_3px_rgba(255,45,120,0.12)] aria-invalid:border-[#ff6b6b] aria-invalid:focus:border-[#ff6b6b] aria-invalid:focus:shadow-[0_0_0_3px_rgba(255,107,107,0.12)]"
+                            className="w-full rounded-xl border border-[rgba(230,237,243,0.28)] bg-transparent px-3 py-2 font-sans text-xs text-text-primary outline-none transition-[border-color,box-shadow] duration-200 ease-in-out placeholder:text-text-muted focus:border-accent focus:shadow-[0_0_0_3px_rgba(255,45,120,0.12)] aria-invalid:border-[#ff6b6b] aria-invalid:focus:border-[#ff6b6b] aria-invalid:focus:shadow-[0_0_0_3px_rgba(255,107,107,0.12)] min-[375px]:text-sm min-[425px]:px-3.5 min-[425px]:py-2.5 md:text-sm xl:text-sm"
                         />
 
                         {errors.username && (
                             <span
-                                className="mt-[-0.15rem] text-[0.8rem] leading-[1.4] text-[#ff6b6b]"
+                                className="mt-[-0.15rem] text-xs leading-[1.4] text-[#ff6b6b] md:text-sm"
                                 id="username-error"
                                 role="alert"
                             >
                                 {errors.username}
                             </span>
                         )}
+
                     </div>
 
-                    <div className="flex min-w-0 flex-col gap-[0.55rem]">
+                    <div className="flex min-w-0 flex-col gap-1.5 min-[425px]:gap-2">
+
                         <label
                             htmlFor="email"
-                            className="text-[0.95rem] font-medium text-text-primary"
+                            className="text-xs font-medium text-text-primary min-[375px]:text-sm md:text-sm xl:text-[0.95rem]"
                         >
                             Email
                         </label>
@@ -270,29 +278,32 @@ const Register = () => {
                             required
                             aria-invalid={Boolean(errors.email)}
                             aria-describedby="email-error"
-                            className="w-full rounded-xl border border-[rgba(230,237,243,0.28)] bg-transparent px-[0.9rem] py-[0.65rem] font-sans text-[0.9rem] text-text-primary outline-none transition-[border-color,box-shadow] duration-200 ease-in-out placeholder:text-text-muted focus:border-accent focus:shadow-[0_0_0_3px_rgba(255,45,120,0.12)] aria-invalid:border-[#ff6b6b] aria-invalid:focus:border-[#ff6b6b] aria-invalid:focus:shadow-[0_0_0_3px_rgba(255,107,107,0.12)]"
+                            className="w-full rounded-xl border border-[rgba(230,237,243,0.28)] bg-transparent px-3 py-2 font-sans text-xs text-text-primary outline-none transition-[border-color,box-shadow] duration-200 ease-in-out placeholder:text-text-muted focus:border-accent focus:shadow-[0_0_0_3px_rgba(255,45,120,0.12)] aria-invalid:border-[#ff6b6b] aria-invalid:focus:border-[#ff6b6b] aria-invalid:focus:shadow-[0_0_0_3px_rgba(255,107,107,0.12)] min-[375px]:text-sm min-[425px]:px-3.5 min-[425px]:py-2.5 md:text-sm xl:text-sm"
                         />
 
                         {errors.email && (
                             <span
-                                className="mt-[-0.15rem] text-[0.8rem] leading-[1.4] text-[#ff6b6b]"
+                                className="mt-[-0.15rem] text-xs leading-[1.4] text-[#ff6b6b] md:text-sm"
                                 id="email-error"
                                 role="alert"
                             >
                                 {errors.email}
                             </span>
                         )}
+
                     </div>
 
-                    <div className="flex min-w-0 flex-col gap-[0.55rem]">
+                    <div className="flex min-w-0 flex-col gap-1.5 min-[425px]:gap-2">
+
                         <label
                             htmlFor="password"
-                            className="text-[0.95rem] font-medium text-text-primary"
+                            className="text-xs font-medium text-text-primary min-[375px]:text-sm md:text-sm xl:text-[0.95rem]"
                         >
                             Password
                         </label>
 
                         <div className="relative w-full">
+
                             <input
                                 onChange={handlePasswordChange}
                                 value={password}
@@ -308,21 +319,22 @@ const Register = () => {
                                         ? "password-error"
                                         : undefined
                                 }
-                                className="w-full rounded-xl border border-[rgba(230,237,243,0.28)] bg-transparent px-[0.9rem] py-[0.65rem] pr-12 font-sans text-[0.9rem] text-text-primary outline-none transition-[border-color,box-shadow] duration-200 ease-in-out placeholder:text-text-muted focus:border-accent focus:shadow-[0_0_0_3px_rgba(255,45,120,0.12)] aria-invalid:border-[#ff6b6b] aria-invalid:focus:border-[#ff6b6b] aria-invalid:focus:shadow-[0_0_0_3px_rgba(255,107,107,0.12)]"
+                                className="w-full rounded-xl border border-[rgba(230,237,243,0.28)] bg-transparent px-3 py-2 pr-12 font-sans text-xs text-text-primary outline-none transition-[border-color,box-shadow] duration-200 ease-in-out placeholder:text-text-muted focus:border-accent focus:shadow-[0_0_0_3px_rgba(255,45,120,0.12)] aria-invalid:border-[#ff6b6b] aria-invalid:focus:border-[#ff6b6b] aria-invalid:focus:shadow-[0_0_0_3px_rgba(255,107,107,0.12)] min-[375px]:text-sm min-[425px]:px-3.5 min-[425px]:py-2.5 md:text-sm xl:text-sm"
                             />
 
                             <button
                                 type="button"
-                                className="absolute top-1/2 right-[0.9rem] cursor-pointer flex -translate-y-1/2 items-center justify-center rounded-sm border-0 bg-transparent p-1 leading-none text-[#aab2bf] transition-colors duration-200 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent"
+                                className="absolute top-1/2 right-3 flex -translate-y-1/2 cursor-pointer items-center justify-center rounded-sm border-0 bg-transparent p-1 leading-none text-[#aab2bf] transition-colors duration-200 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent min-[425px]:right-3"
                                 onClick={() => setShowPassword(prev => !prev)}
                                 onMouseDown={(e: MouseEvent<HTMLButtonElement>) => e.preventDefault()}
                                 aria-label={showPassword ? "Hide password" : "Show password"}
                                 aria-pressed={showPassword}
                             >
+
                                 {showPassword ? (
                                     // Eye-off icon
                                     <svg
-                                        className="block shrink-0"
+                                        className="block h-4 w-4 shrink-0 md:h-5 md:w-5"
                                         width="20"
                                         height="20"
                                         viewBox="0 0 24 24"
@@ -340,7 +352,7 @@ const Register = () => {
                                 ) : (
                                     // Eye icon
                                     <svg
-                                        className="block shrink-0"
+                                        className="block h-4 w-4 shrink-0 md:h-5 md:w-5"
                                         width="20"
                                         height="20"
                                         viewBox="0 0 24 24"
@@ -354,23 +366,26 @@ const Register = () => {
                                         <circle cx="12" cy="12" r="3" />
                                     </svg>
                                 )}
+
                             </button>
+
                         </div>
 
                         {errors.password && (
                             <span
-                                className="mt-[-0.15rem] text-[0.8rem] leading-[1.4] text-[#ff6b6b]"
+                                className="mt-[-0.15rem] text-xs leading-[1.4] text-[#ff6b6b] md:text-sm"
                                 id="password-error"
                                 role="alert"
                             >
                                 {errors.password}
                             </span>
                         )}
+
                     </div>
 
                     <button
                         type="submit"
-                        className="col-span-full mt-1 w-full cursor-pointer rounded-xl border-0 bg-[linear-gradient(135deg,#ff2d78_0%,#f90059_100%)] px-6 py-[0.85rem] text-base font-sans font-semibold text-white transition-all duration-200 ease-in-out hover:scale-[1.02] hover:shadow-[0_5px_18px_rgba(255,45,120,0.25)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-alt"
+                        className="col-span-full mt-1 w-full cursor-pointer rounded-xl border-0 bg-[linear-gradient(135deg,#ff2d78_0%,#f90059_100%)] px-4 py-2.5 text-sm font-sans font-semibold text-white transition-all duration-200 ease-in-out hover:scale-[1.02] hover:shadow-[0_5px_18px_rgba(255,45,120,0.25)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-alt md:px-5 md:py-3 md:text-sm xl:px-6 xl:py-[0.85rem] xl:text-base"
                         disabled={actionLoading}
                     >
                         {actionLoading ? "Creating Account..." : "Register"}
@@ -378,7 +393,7 @@ const Register = () => {
 
                 </form>
 
-                <p className="m-0 text-center text-[0.95rem] text-text-muted">
+                <p className="m-0 text-center text-xs text-text-muted min-[375px]:text-sm md:text-sm xl:text-[0.95rem]">
                     Already have an account?{" "}
                     <Link
                         to="/login"
@@ -389,6 +404,7 @@ const Register = () => {
                 </p>
 
             </div>
+
         </main>
     );
 };
