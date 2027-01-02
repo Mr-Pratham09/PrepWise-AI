@@ -1,2 +1,73 @@
 @import "tailwindcss";
 @import "./variables.css";
+
+/* ── Global Styles ───────────────────────────────── */
+
+@layer base {
+
+    html,
+    body,
+    #root {
+        height: 100%;
+        width: 100%;
+        background-color: #0d1117;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+            Roboto, Ubuntu, Cantarell, "Noto Sans", sans-serif,
+            "Helvetica Neue", sans-serif;
+        color: whitesmoke;
+    }
+
+    /* Hide Microsoft Edge's native password reveal button */
+    input[type="password"]::-ms-reveal,
+    input[type="password"]::-ms-clear {
+        display: none;
+    }
+}
+
+/* ── Shared Components ───────────────────────────── */
+
+@layer components {
+    .button {
+        outline: none;
+        border: none;
+        padding-inline: 1.5rem;
+        padding-block: 0.75rem;
+        border-radius: 1rem;
+        cursor: pointer;
+        margin-top: 0.5rem;
+        transition: all 0.3s ease-in-out;
+    }
+
+    .button.primary-button {
+        background-color: #e1034d;
+        color: white;
+    }
+
+    .button:active {
+        transform: scale(0.9);
+    }
+
+    .highlight {
+        color: #d20d3b;
+    }
+}
+
+/* Interview Page - Resume Generation Animation */
+
+@keyframes resume-glow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 5px rgba(233, 22, 96, 0.2);
+    }
+
+    50% {
+        box-shadow: 0 0 16px rgba(233, 22, 96, 0.65);
+    }
+}
+
+/* Hide scrollbars on the Interview page */
+
+.interview-page *::-webkit-scrollbar {
+    display: none;
+}

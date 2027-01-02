@@ -1,6 +1,5 @@
 import type { ChangeEvent, MouseEvent, SubmitEvent } from "react";
 import { useState, useEffect } from "react";
-import "../auth.form.scss";
 import { useNavigate, Link } from "react-router";
 import { useAuth } from "../hooks/useAuth";
 
@@ -32,9 +31,7 @@ const Register = () => {
     const { actionLoading, handleRegister } = useAuth();
     const [showPassword, setShowPassword] = useState(false);
 
-
     const navigate = useNavigate();
-
 
     const validateName = (value: string): string => {
         if (!value.trim()) {
@@ -44,7 +41,6 @@ const Register = () => {
         return "";
     };
 
-
     const validateUsername = (value: string): string => {
         if (!value.trim()) {
             return "Username is required";
@@ -52,7 +48,6 @@ const Register = () => {
 
         return "";
     };
-
 
     const validateEmail = (value: string): string => {
         const trimmedValue = value.trim();
@@ -70,7 +65,6 @@ const Register = () => {
         return "";
     };
 
-
     const validatePassword = (value: string): string => {
         if (!value.trim()) {
             return "Password is required";
@@ -78,7 +72,6 @@ const Register = () => {
 
         return "";
     };
-
 
     const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
@@ -119,7 +112,6 @@ const Register = () => {
             ...(result?.errors || {})
         }));
     };
-
 
     const handleNameChange = (e: ChangeEvent<HTMLInputElement>) => {
         const value = e.target.value;
@@ -174,22 +166,32 @@ const Register = () => {
     };
 
     return (
-        <main>
-            <div className="form-container register-container">
+        <main className="box-border flex min-h-screen w-full items-center justify-center bg-page px-4 py-8 font-sans text-text-primary">
+            <div className="flex w-full min-w-0 max-w-140 flex-col gap-6 rounded-[1.25rem] border border-[rgba(230,237,243,0.12)] bg-card p-8 shadow-[0_0_0_1px_rgba(230,237,243,0.03),0_12px_35px_rgba(0,0,0,0.35),0_0_30px_rgba(255,45,120,0.07)]">
 
-                <div className="form-heading">
-                    <h1>Create Account</h1>
-                    <p>Start your interview preparation journey.</p>
+                <div className="flex flex-col gap-2">
+                    <h1 className="m-0 text-center text-[1.8rem] font-semibold leading-[normal] text-text-primary">
+                        Create Account
+                    </h1>
+
+                    <p className="m-0 text-center text-[0.9rem] text-text-muted">
+                        Start your interview preparation journey.
+                    </p>
                 </div>
 
                 <form
-                    className="register-form"
+                    className="grid grid-cols-2 gap-5"
                     onSubmit={handleSubmit}
                     noValidate
                 >
 
-                    <div className="input-groups">
-                        <label htmlFor="name">Full Name</label>
+                    <div className="flex min-w-0 flex-col gap-[0.55rem]">
+                        <label
+                            htmlFor="name"
+                            className="text-[0.95rem] font-medium text-text-primary"
+                        >
+                            Full Name
+                        </label>
 
                         <input
                             onChange={handleNameChange}
@@ -202,11 +204,12 @@ const Register = () => {
                             required
                             aria-invalid={Boolean(errors.name)}
                             aria-describedby="name-error"
+                            className="w-full rounded-xl border border-[rgba(230,237,243,0.28)] bg-transparent px-[0.9rem] py-[0.65rem] font-sans text-[0.9rem] text-text-primary outline-none transition-[border-color,box-shadow] duration-200 ease-in-out placeholder:text-text-muted focus:border-accent focus:shadow-[0_0_0_3px_rgba(255,45,120,0.12)] aria-invalid:border-[#ff6b6b] aria-invalid:focus:border-[#ff6b6b] aria-invalid:focus:shadow-[0_0_0_3px_rgba(255,107,107,0.12)]"
                         />
 
                         {errors.name && (
                             <span
-                                className="field-error"
+                                className="mt-[-0.15rem] text-[0.8rem] leading-[1.4] text-[#ff6b6b]"
                                 id="name-error"
                                 role="alert"
                             >
@@ -215,8 +218,13 @@ const Register = () => {
                         )}
                     </div>
 
-                    <div className="input-groups">
-                        <label htmlFor="username">Username</label>
+                    <div className="flex min-w-0 flex-col gap-[0.55rem]">
+                        <label
+                            htmlFor="username"
+                            className="text-[0.95rem] font-medium text-text-primary"
+                        >
+                            Username
+                        </label>
 
                         <input
                             onChange={handleUsernameChange}
@@ -229,11 +237,12 @@ const Register = () => {
                             required
                             aria-invalid={Boolean(errors.username)}
                             aria-describedby="username-error"
+                            className="w-full rounded-xl border border-[rgba(230,237,243,0.28)] bg-transparent px-[0.9rem] py-[0.65rem] font-sans text-[0.9rem] text-text-primary outline-none transition-[border-color,box-shadow] duration-200 ease-in-out placeholder:text-text-muted focus:border-accent focus:shadow-[0_0_0_3px_rgba(255,45,120,0.12)] aria-invalid:border-[#ff6b6b] aria-invalid:focus:border-[#ff6b6b] aria-invalid:focus:shadow-[0_0_0_3px_rgba(255,107,107,0.12)]"
                         />
 
                         {errors.username && (
                             <span
-                                className="field-error"
+                                className="mt-[-0.15rem] text-[0.8rem] leading-[1.4] text-[#ff6b6b]"
                                 id="username-error"
                                 role="alert"
                             >
@@ -242,8 +251,13 @@ const Register = () => {
                         )}
                     </div>
 
-                    <div className="input-groups">
-                        <label htmlFor="email">Email</label>
+                    <div className="flex min-w-0 flex-col gap-[0.55rem]">
+                        <label
+                            htmlFor="email"
+                            className="text-[0.95rem] font-medium text-text-primary"
+                        >
+                            Email
+                        </label>
 
                         <input
                             onChange={handleEmailChange}
@@ -256,11 +270,12 @@ const Register = () => {
                             required
                             aria-invalid={Boolean(errors.email)}
                             aria-describedby="email-error"
+                            className="w-full rounded-xl border border-[rgba(230,237,243,0.28)] bg-transparent px-[0.9rem] py-[0.65rem] font-sans text-[0.9rem] text-text-primary outline-none transition-[border-color,box-shadow] duration-200 ease-in-out placeholder:text-text-muted focus:border-accent focus:shadow-[0_0_0_3px_rgba(255,45,120,0.12)] aria-invalid:border-[#ff6b6b] aria-invalid:focus:border-[#ff6b6b] aria-invalid:focus:shadow-[0_0_0_3px_rgba(255,107,107,0.12)]"
                         />
 
                         {errors.email && (
                             <span
-                                className="field-error"
+                                className="mt-[-0.15rem] text-[0.8rem] leading-[1.4] text-[#ff6b6b]"
                                 id="email-error"
                                 role="alert"
                             >
@@ -269,10 +284,15 @@ const Register = () => {
                         )}
                     </div>
 
-                    <div className="input-groups">
-                        <label htmlFor="password">Password</label>
+                    <div className="flex min-w-0 flex-col gap-[0.55rem]">
+                        <label
+                            htmlFor="password"
+                            className="text-[0.95rem] font-medium text-text-primary"
+                        >
+                            Password
+                        </label>
 
-                        <div className="password-field">
+                        <div className="relative w-full">
                             <input
                                 onChange={handlePasswordChange}
                                 value={password}
@@ -288,11 +308,12 @@ const Register = () => {
                                         ? "password-error"
                                         : undefined
                                 }
+                                className="w-full rounded-xl border border-[rgba(230,237,243,0.28)] bg-transparent px-[0.9rem] py-[0.65rem] pr-12 font-sans text-[0.9rem] text-text-primary outline-none transition-[border-color,box-shadow] duration-200 ease-in-out placeholder:text-text-muted focus:border-accent focus:shadow-[0_0_0_3px_rgba(255,45,120,0.12)] aria-invalid:border-[#ff6b6b] aria-invalid:focus:border-[#ff6b6b] aria-invalid:focus:shadow-[0_0_0_3px_rgba(255,107,107,0.12)]"
                             />
 
                             <button
                                 type="button"
-                                className="password-toggle"
+                                className="absolute top-1/2 right-[0.9rem] cursor-pointer flex -translate-y-1/2 items-center justify-center rounded-sm border-0 bg-transparent p-1 leading-none text-[#aab2bf] transition-colors duration-200 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent"
                                 onClick={() => setShowPassword(prev => !prev)}
                                 onMouseDown={(e: MouseEvent<HTMLButtonElement>) => e.preventDefault()}
                                 aria-label={showPassword ? "Hide password" : "Show password"}
@@ -301,6 +322,7 @@ const Register = () => {
                                 {showPassword ? (
                                     // Eye-off icon
                                     <svg
+                                        className="block shrink-0"
                                         width="20"
                                         height="20"
                                         viewBox="0 0 24 24"
@@ -318,6 +340,7 @@ const Register = () => {
                                 ) : (
                                     // Eye icon
                                     <svg
+                                        className="block shrink-0"
                                         width="20"
                                         height="20"
                                         viewBox="0 0 24 24"
@@ -336,7 +359,7 @@ const Register = () => {
 
                         {errors.password && (
                             <span
-                                className="field-error"
+                                className="mt-[-0.15rem] text-[0.8rem] leading-[1.4] text-[#ff6b6b]"
                                 id="password-error"
                                 role="alert"
                             >
@@ -345,14 +368,24 @@ const Register = () => {
                         )}
                     </div>
 
-                    <button type="submit" className="button primary-button" disabled={actionLoading}>
+                    <button
+                        type="submit"
+                        className="col-span-full mt-1 w-full cursor-pointer rounded-xl border-0 bg-[linear-gradient(135deg,#ff2d78_0%,#f90059_100%)] px-6 py-[0.85rem] text-base font-sans font-semibold text-white transition-all duration-200 ease-in-out hover:scale-[1.02] hover:shadow-[0_5px_18px_rgba(255,45,120,0.25)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-alt"
+                        disabled={actionLoading}
+                    >
                         {actionLoading ? "Creating Account..." : "Register"}
                     </button>
 
                 </form>
 
-                <p className="auth-footer">
-                    Already have an account? <Link to="/login">Login</Link>
+                <p className="m-0 text-center text-[0.95rem] text-text-muted">
+                    Already have an account?{" "}
+                    <Link
+                        to="/login"
+                        className="font-semibold text-accent no-underline transition-colors duration-200 hover:text-accent-alt"
+                    >
+                        Login
+                    </Link>
                 </p>
 
             </div>
