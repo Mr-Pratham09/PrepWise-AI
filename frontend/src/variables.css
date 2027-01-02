@@ -1,0 +1,35 @@
+@theme {
+  /* Background Colors */
+  --color-page: #0d1117;
+  --color-card: #161b22;
+  --color-panel: #1c2230;
+  --color-input: #1e2535;
+
+  /* Border Colors */
+  --color-border: #2a3348;
+
+  /* Text Colors */
+  --color-text-primary: #e6edf3;
+  --color-text-muted: #7d8590;
+
+  /* Accent Colors */
+  --color-accent: #ff2d78;
+  --color-accent-alt: #ff6b9d;
+
+  /* Badge Colors */
+  --color-badge-required: #ff2d78;
+  --color-badge-best: #ff2d78;
+
+  /* Information Box Colors */
+  --color-info-bg: #1b2a4a;
+  --color-info-border: #2d4a7a;
+
+  /* Severity Colors */
+  --color-severity-high: #ff4d4d;
+  --color-severity-medium: #f5a623;
+  --color-severity-low: #3fb950;
+
+  /* Font Family */
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, sans-serif;
+}
